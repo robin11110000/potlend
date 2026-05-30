@@ -59,8 +59,8 @@ export default function App() {
                   <dd className="mono numeric">7 days</dd>
                 </div>
                 <div>
-                  <dt>liq. threshold</dt>
-                  <dd className="mono numeric">85%</dd>
+                  <dt>liq. trigger</dt>
+                  <dd className="mono numeric">HF &lt; 1.0</dd>
                 </div>
               </dl>
             </div>
@@ -69,7 +69,7 @@ export default function App() {
               <header className="panel-head">
                 <div className="panel-title">
                   <span className="status-dot" aria-hidden="true" />
-                  position #0x4e2…a1f
+                  position #5GrwvaEF…utQY
                 </div>
                 <span className="panel-sub mono">simulated · contract read pending</span>
               </header>
@@ -93,13 +93,10 @@ export default function App() {
                     <span className="row-label">current LTV</span>
                     <span className="meter-val mono numeric">65.00%</span>
                   </div>
-                  <div className="bar" role="img" aria-label="LTV bar at 65%, threshold 85%">
+                  <div className="bar" role="img" aria-label="LTV bar at 65%, max 70%">
                     <div className="bar-fill" style={{ width: '65%' }} />
                     <div className="bar-marker" style={{ left: '70%' }} aria-hidden="true">
                       <span className="mono">70</span>
-                    </div>
-                    <div className="bar-marker bar-marker-danger" style={{ left: '85%' }} aria-hidden="true">
-                      <span className="mono">85</span>
                     </div>
                   </div>
                 </div>
@@ -117,7 +114,7 @@ export default function App() {
 
                 <div className="panel-foot mono">
                   <span>portaldot://contract</span>
-                  <span className="ellipsis">0x9c2b…f4e1</span>
+                  <span className="ellipsis">5GrwvaEF…utQY</span>
                 </div>
               </div>
             </aside>
@@ -188,7 +185,7 @@ export default function App() {
                   <span className="fee-pct mono numeric">20%</span>
                 </div>
                 <p className="fee-body">
-                  on successful repay, the borrower pays principal + 5% interest. <span className="mono numeric">20%</span> of that interest routes to <span className="mono">PROTOCOL_FEE_WALLET</span>. the rest is burned at the contract level.
+                  on successful repay, the borrower returns principal + 5% flat interest. <span className="mono numeric">20%</span> of that interest transfers to <span className="mono">PROTOCOL_FEE_WALLET</span>. the remaining <span className="mono numeric">80%</span> stays in the contract reserve.
                 </p>
                 <div className="fee-flow mono">
                   <div className="flow-row">
@@ -200,7 +197,7 @@ export default function App() {
                     <span className="flow-leg" aria-hidden="true">└─</span>
                     <span className="numeric">80% interest</span>
                     <span className="flow-arrow" aria-hidden="true">▶</span>
-                    <span>burn</span>
+                    <span>contract reserve</span>
                   </div>
                   <div className="flow-row indented">
                     <span className="flow-leg" aria-hidden="true">└─</span>
@@ -217,7 +214,7 @@ export default function App() {
                   <span className="fee-pct mono numeric">5%</span>
                 </div>
                 <p className="fee-body">
-                  if a position breaches the <span className="mono numeric">85%</span> threshold or expires unpaid, anyone can call <span className="mono">liquidate()</span>. <span className="mono numeric">5%</span> of seized collateral goes to the protocol; the rest covers the outstanding debt.
+                  if a position's health factor drops below <span className="mono numeric">1.0</span> or expires unpaid, anyone can call <span className="mono">liquidate()</span>. <span className="mono numeric">5%</span> of seized collateral goes to the protocol; the rest covers the outstanding debt.
                 </p>
                 <div className="fee-flow mono">
                   <div className="flow-row">
@@ -243,7 +240,7 @@ export default function App() {
 
             <div className="fee-foot mono" id="contract">
               <span className="fee-foot-label">PROTOCOL_FEE_WALLET</span>
-              <span className="fee-foot-val numeric">0x7c4d…ff21</span>
+              <span className="fee-foot-val numeric">5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY</span>
               <a href="#cta" className="fee-foot-link">verify on explorer →</a>
             </div>
           </div>
@@ -263,9 +260,9 @@ export default function App() {
             <div className="risk-grid">
               <div className="risk-item">
                 <div className="risk-key mono">liquidation threshold</div>
-                <div className="risk-val mono numeric">85% LTV</div>
+                <div className="risk-val mono numeric">HF &lt; 1.0</div>
                 <p className="risk-body">
-                  If your position's LTV reaches 85% — through price movement against your collateral or accrued interest — the position becomes liquidatable. Any caller can trigger it on-chain.
+                  If your position's health factor drops below 1.0 — through price movement against your collateral or an expired term — the position becomes liquidatable. Any caller can trigger it on-chain.
                 </p>
               </div>
               <div className="risk-item">
@@ -298,7 +295,7 @@ export default function App() {
               </div>
               <div className="risk-item">
                 <div className="risk-key mono">protocol upgrades</div>
-                <div className="risk-val mono numeric">immutable</div>
+                <div className="risk-val mono numeric">no upgrade path planned</div>
                 <p className="risk-body">
                   The deployed contract has no admin keys, no upgrade path, no pause function. The behaviour you read in source is the behaviour you get, indefinitely.
                 </p>
@@ -322,7 +319,7 @@ export default function App() {
                   <span className="faq-icon" aria-hidden="true">+</span>
                 </summary>
                 <div className="faq-body">
-                  Tokens introduce governance, vesting, distribution, and a class of speculative pressure that has nothing to do with the lending mechanism. The protocol earns fees in POT and burns the rest. That's the model.
+                  Tokens introduce governance, vesting, distribution, and a class of speculative pressure that has nothing to do with the lending mechanism. The protocol earns fees in POT. That's the model.
                 </div>
               </details>
               <details>
@@ -331,7 +328,7 @@ export default function App() {
                   <span className="faq-icon" aria-hidden="true">+</span>
                 </summary>
                 <div className="faq-body">
-                  There is no lender pool. Borrowed POT is minted-against-collateral by the contract and burned on repay. It's a self-collateralized loan, structurally closer to a stablecoin CDP than to Aave. No depositors to underwrite, no yield to advertise.
+                  There is no lender pool. The contract holds deposited POT as collateral and lends from its reserve. On repay, principal and interest are transferred back — interest is split between the protocol fee wallet and the reserve. It's a self-collateralized loan, structurally closer to a stablecoin CDP than to Aave. No depositors to underwrite, no yield to advertise.
                 </div>
               </details>
               <details>
@@ -389,7 +386,7 @@ export default function App() {
               <a href="#" className="btn btn-ghost btn-lg">read the contract on GitHub</a>
               <div className="cta-meta mono">
                 <span>contract</span>
-                <span className="numeric">0x9c2b3f8a4d1e7b6c0a5d9e8f2b1c4e6f3a7d9c01</span>
+                <span className="numeric">5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY</span>
               </div>
             </div>
           </div>
